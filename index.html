@@ -1,0 +1,1095 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Iran Senate Email Campaign — S.J. Res. 104</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --gold: #C9A84C;
+    --dark: #0D0D0D;
+    --dark2: #151515;
+    --dark3: #1E1E1E;
+    --text: #E8E0D0;
+    --muted: #888;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background: var(--dark);
+    color: var(--text);
+    font-family: 'DM Sans', sans-serif;
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
+    pointer-events: none;
+    z-index: 0;
+    opacity: 0.4;
+  }
+
+  .container {
+    max-width: 860px;
+    margin: 0 auto;
+    padding: 60px 24px 80px;
+    position: relative;
+    z-index: 1;
+  }
+
+  .header {
+    text-align: center;
+    margin-bottom: 64px;
+    animation: fadeUp 0.8s ease both;
+  }
+
+  .flag-line {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    margin-bottom: 24px;
+    opacity: 0.7;
+  }
+
+  .flag-bar { height: 3px; width: 40px; border-radius: 2px; }
+  .flag-bar.green { background: #239F40; }
+  .flag-bar.white { background: #fff; }
+  .flag-bar.red   { background: #DA0000; }
+  .flag-sep { font-size: 18px; opacity: 0.5; }
+  .flag-bar.blue  { background: #3C3B6E; }
+  .flag-bar.red2  { background: #B22234; }
+
+  .header h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(28px, 5vw, 48px);
+    font-weight: 900;
+    line-height: 1.15;
+    letter-spacing: -0.5px;
+    color: #fff;
+    margin-bottom: 16px;
+  }
+
+  .header h1 span { color: var(--gold); }
+
+  .header p {
+    font-size: 15px;
+    color: var(--muted);
+    max-width: 560px;
+    margin: 0 auto;
+    line-height: 1.7;
+  }
+
+  .divider {
+    width: 60px;
+    height: 2px;
+    background: linear-gradient(90deg, transparent, var(--gold), transparent);
+    margin: 28px auto;
+  }
+
+  .vote-bar-wrap {
+    background: var(--dark3);
+    border: 1px solid #2a2a2a;
+    border-radius: 12px;
+    padding: 20px 28px;
+    margin-bottom: 48px;
+    animation: fadeUp 0.9s 0.1s ease both;
+  }
+
+  .vote-label {
+    display: flex;
+    justify-content: space-between;
+    font-size: 13px;
+    font-weight: 500;
+    margin-bottom: 10px;
+  }
+
+  .vote-label .yes { color: #4CAF82; }
+  .vote-label .no  { color: #E05E5E; }
+
+  .vote-bar {
+    height: 10px;
+    background: #2a2a2a;
+    border-radius: 99px;
+    overflow: hidden;
+  }
+
+  .vote-bar-fill {
+    height: 100%;
+    background: linear-gradient(90deg, #4CAF82 47%, #E05E5E 47%);
+    border-radius: 99px;
+    animation: growBar 1.2s 0.4s ease both;
+    transform-origin: left;
+  }
+
+  @keyframes growBar {
+    from { transform: scaleX(0); }
+    to   { transform: scaleX(1); }
+  }
+
+  .vote-counts {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 8px;
+    font-size: 12px;
+    color: var(--muted);
+  }
+
+  .cards { display: grid; gap: 28px; }
+
+  .card {
+    background: var(--dark2);
+    border-radius: 16px;
+    overflow: hidden;
+    border: 1px solid #222;
+    transition: transform 0.3s, border-color 0.3s;
+    animation: fadeUp 0.9s ease both;
+  }
+
+  .card:hover { transform: translateY(-3px); }
+  .card:nth-child(1) { animation-delay: 0.2s; border-color: #1a3a2a; }
+  .card:nth-child(2) { animation-delay: 0.35s; border-color: #3a1a1a; }
+  .card:nth-child(1):hover { border-color: #2a5a3a; }
+  .card:nth-child(2):hover { border-color: #5a2a2a; }
+
+  .card-header {
+    padding: 24px 28px 20px;
+    border-bottom: 1px solid #252525;
+    display: flex;
+    align-items: flex-start;
+    gap: 16px;
+  }
+
+  .card-icon {
+    width: 44px;
+    height: 44px;
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 20px;
+    flex-shrink: 0;
+    margin-top: 2px;
+  }
+
+  .card:nth-child(1) .card-icon { background: rgba(26, 107, 60, 0.2); }
+  .card:nth-child(2) .card-icon { background: rgba(192, 57, 43, 0.2); }
+
+  .card-tag {
+    display: inline-block;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    padding: 3px 8px;
+    border-radius: 4px;
+    margin-bottom: 6px;
+  }
+
+  .card:nth-child(1) .card-tag { background: rgba(76,175,130,0.12); color: #4CAF82; }
+  .card:nth-child(2) .card-tag { background: rgba(224,94,94,0.12);  color: #E05E5E; }
+
+  .card-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 20px;
+    font-weight: 700;
+    color: #fff;
+    line-height: 1.3;
+  }
+
+  .card-body { padding: 22px 28px; }
+
+  .card-desc {
+    font-size: 14px;
+    color: var(--muted);
+    line-height: 1.7;
+    margin-bottom: 20px;
+  }
+
+  .recipients {
+    background: #111;
+    border: 1px solid #2a2a2a;
+    border-radius: 8px;
+    padding: 12px 16px;
+    margin-bottom: 18px;
+    font-size: 12.5px;
+    color: #999;
+    line-height: 1.5;
+    word-break: break-all;
+  }
+
+  .recipients strong {
+    color: var(--gold);
+    font-weight: 600;
+    display: block;
+    margin-bottom: 4px;
+    font-size: 11px;
+    letter-spacing: 0.8px;
+    text-transform: uppercase;
+  }
+
+  .subject-preview {
+    background: #111;
+    border: 1px solid #2a2a2a;
+    border-left: 3px solid var(--gold);
+    border-radius: 0 8px 8px 0;
+    padding: 10px 14px;
+    margin-bottom: 20px;
+    font-size: 13px;
+    color: #ccc;
+  }
+
+  .subject-preview span {
+    color: var(--muted);
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.8px;
+    display: block;
+    margin-bottom: 3px;
+  }
+
+  .btn-row {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 6px;
+  }
+
+  .btn-send {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    flex: 1;
+    padding: 15px 20px;
+    border-radius: 10px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    border: none;
+    text-decoration: none;
+    transition: opacity 0.2s, transform 0.15s;
+    letter-spacing: 0.3px;
+    color: #fff;
+  }
+
+  .btn-send:hover { opacity: 0.88; transform: scale(0.99); }
+  .btn-send:active { transform: scale(0.97); }
+
+  .btn-copy {
+    background: #333;
+    color: #ddd;
+    flex: 0 0 auto;
+    padding: 15px 18px;
+    border-radius: 10px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 13px;
+    font-weight: 500;
+    cursor: pointer;
+    border: 1px solid #444;
+    transition: all 0.2s;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .btn-copy:hover { background: #444; border-color: #555; }
+
+  .card:nth-child(1) .btn-send {
+    background: linear-gradient(135deg, #1A6B3C, #239F40);
+  }
+
+  .card:nth-child(2) .btn-send {
+    background: linear-gradient(135deg, #8B1A1A, #C0392B);
+  }
+
+  .btn-icon { font-size: 16px; }
+
+  .notice {
+    margin-top: 10px;
+    font-size: 11.5px;
+    color: #555;
+    text-align: center;
+    line-height: 1.6;
+  }
+
+  .toggle-preview {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    background: none;
+    border: none;
+    color: #666;
+    font-size: 12px;
+    cursor: pointer;
+    padding: 0;
+    margin-bottom: 16px;
+    font-family: 'DM Sans', sans-serif;
+    transition: color 0.2s;
+  }
+  .toggle-preview:hover { color: var(--gold); }
+
+  .email-preview {
+    display: none;
+    background: #111;
+    border: 1px solid #2a2a2a;
+    border-radius: 8px;
+    padding: 16px 18px;
+    font-size: 12.5px;
+    color: #aaa;
+    line-height: 1.75;
+    white-space: pre-wrap;
+    margin-bottom: 16px;
+    max-height: 300px;
+    overflow-y: auto;
+  }
+
+  .email-preview.show { display: block; }
+
+  .shuffle-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    background: rgba(201,168,76,0.1);
+    border: 1px solid rgba(201,168,76,0.2);
+    border-radius: 6px;
+    padding: 4px 10px;
+    font-size: 11px;
+    color: var(--gold);
+    margin-bottom: 16px;
+    cursor: default;
+  }
+
+  .toast {
+    position: fixed;
+    bottom: 30px;
+    left: 50%;
+    transform: translateX(-50%) translateY(80px);
+    background: #1a6b3c;
+    color: #fff;
+    padding: 14px 28px;
+    border-radius: 10px;
+    font-size: 14px;
+    font-weight: 500;
+    z-index: 9999;
+    opacity: 0;
+    transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+    pointer-events: none;
+    box-shadow: 0 8px 30px rgba(0,0,0,0.4);
+  }
+
+  .toast.show {
+    opacity: 1;
+    transform: translateX(-50%) translateY(0);
+  }
+
+  .contact-section {
+    margin-top: 48px;
+    animation: fadeUp 1s 0.4s ease both;
+  }
+
+  .contact-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 22px;
+    font-weight: 700;
+    color: #fff;
+    text-align: center;
+    margin-bottom: 8px;
+  }
+
+  .contact-subtitle {
+    text-align: center;
+    font-size: 13px;
+    color: var(--muted);
+    margin-bottom: 24px;
+    line-height: 1.6;
+  }
+
+  .contact-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+  }
+
+  @media (max-width: 600px) {
+    .contact-grid { grid-template-columns: 1fr; }
+  }
+
+  .contact-box {
+    background: var(--dark2);
+    border: 1px solid #222;
+    border-radius: 12px;
+    padding: 16px 20px;
+  }
+
+  .contact-box h3 {
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    margin-bottom: 12px;
+  }
+
+  .contact-box.pro-war h3 { color: #E05E5E; }
+  .contact-box.anti-war h3 { color: #4CAF82; }
+
+  .contact-list {
+    list-style: none;
+    max-height: 300px;
+    overflow-y: auto;
+    font-size: 12px;
+    line-height: 2;
+  }
+
+  .contact-list a {
+    color: #888;
+    text-decoration: none;
+    transition: color 0.2s;
+  }
+
+  .contact-list a:hover { color: var(--gold); }
+
+  .party-tag {
+    display: inline-block;
+    font-size: 9px;
+    font-weight: 700;
+    padding: 1px 5px;
+    border-radius: 3px;
+    margin-left: 4px;
+    vertical-align: middle;
+  }
+
+  .party-tag.r { background: rgba(224,94,94,0.15); color: #E05E5E; }
+  .party-tag.d { background: rgba(76,175,130,0.15); color: #4CAF82; }
+  .party-tag.i { background: rgba(201,168,76,0.15); color: var(--gold); }
+
+  .how-it-works {
+    background: var(--dark3);
+    border: 1px solid #2a2a2a;
+    border-radius: 12px;
+    padding: 20px 24px;
+    margin-bottom: 48px;
+    animation: fadeUp 0.9s 0.15s ease both;
+  }
+
+  .how-it-works h2 {
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--gold);
+    text-transform: uppercase;
+    letter-spacing: 1.2px;
+    margin-bottom: 14px;
+  }
+
+  .steps {
+    display: flex;
+    gap: 24px;
+    flex-wrap: wrap;
+  }
+
+  .step {
+    flex: 1;
+    min-width: 160px;
+    display: flex;
+    gap: 12px;
+    align-items: flex-start;
+  }
+
+  .step-num {
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    background: rgba(201,168,76,0.15);
+    color: var(--gold);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 13px;
+    font-weight: 700;
+    flex-shrink: 0;
+  }
+
+  .step p {
+    font-size: 13px;
+    color: #999;
+    line-height: 1.5;
+  }
+
+  .footer {
+    text-align: center;
+    margin-top: 56px;
+    padding-top: 28px;
+    border-top: 1px solid #1a1a1a;
+    font-size: 12px;
+    color: #444;
+    animation: fadeUp 1s 0.5s ease both;
+  }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(18px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+</style>
+</head>
+<body>
+
+<div class="toast" id="toast"></div>
+
+<div class="container">
+
+  <div class="header">
+    <div class="flag-line">
+      <div class="flag-bar green"></div>
+      <div class="flag-bar white"></div>
+      <div class="flag-bar red"></div>
+      <span class="flag-sep">&starf;</span>
+      <div class="flag-bar blue"></div>
+      <div class="flag-bar white"></div>
+      <div class="flag-bar red2"></div>
+    </div>
+    <h1>Iran War Powers Vote<br><span>Senate Email Campaign</span></h1>
+    <div class="divider"></div>
+    <p>S.J. Res. 104 &mdash; March 4, 2026<br>Each click generates a <strong style="color:#fff">unique version</strong> of the email so no two messages look the same.</p>
+  </div>
+
+  <div class="vote-bar-wrap">
+    <div class="vote-label">
+      <span class="yes">&check; 47 Voted YES &mdash; Limit War Powers</span>
+      <span class="no">&cross; 53 Voted NO &mdash; Continue Operations</span>
+    </div>
+    <div class="vote-bar"><div class="vote-bar-fill"></div></div>
+    <div class="vote-counts"><span>47 senators</span><span>53 senators</span></div>
+  </div>
+
+  <div class="how-it-works">
+    <h2>How It Works</h2>
+    <div class="steps">
+      <div class="step"><div class="step-num">1</div><p>Click a button below</p></div>
+      <div class="step"><div class="step-num">2</div><p>A <strong style="color:#fff">unique version</strong> of the email is generated &amp; copied</p></div>
+      <div class="step"><div class="step-num">3</div><p>Your email app opens with recipients &amp; subject</p></div>
+      <div class="step"><div class="step-num">4</div><p>Press <strong style="color:#fff">Ctrl+V</strong>, edit your name, send</p></div>
+    </div>
+  </div>
+
+  <div class="cards">
+
+    <!-- CARD 1: Thank You (53 senators) -->
+    <div class="card">
+      <div class="card-header">
+        <div class="card-icon">&#x1F64F;</div>
+        <div class="card-title-wrap">
+          <span class="card-tag">Thank You &mdash; 53 Senators</span>
+          <div class="card-title">Gratitude for Supporting Continued Operations</div>
+        </div>
+      </div>
+      <div class="card-body">
+        <p class="card-desc">For senators who voted <strong>NO</strong> on S.J. Res. 104 &mdash; supporting continued operations against the Islamic Republic.</p>
+        <div class="recipients">
+          <strong>&check; Staff Emails (pre-filled as recipients)</strong>
+          dan_kunsman@barrasso.senate.gov, doug_coutts@cotton.senate.gov, derek_osborn@lankford.senate.gov, audrie_floyd@risch.senate.gov, beth_spivey@wicker.senate.gov, flannery_egner@wicker.senate.gov, lisa_goeas@ernst.senate.gov
+        </div>
+        <div class="subject-preview">
+          <span>Subject (also randomized)</span>
+          <span id="subject-preview-thankyou"></span>
+        </div>
+        <div class="shuffle-badge">&#x1F3B2; Each click generates a unique email variant</div>
+        <button class="toggle-preview" onclick="togglePreview('preview1', this)">
+          &#x25B6; Preview current variant
+        </button>
+        <div class="email-preview" id="preview1"></div>
+        <div class="btn-row">
+          <a class="btn-send" href="#" onclick="sendEmail('thankyou'); return false;">
+            <span class="btn-icon">&#x2709;</span> Copy Unique Email &amp; Open Mail Client
+          </a>
+          <button class="btn-copy" onclick="copyOnly('thankyou')">&#x1F4CB; Copy</button>
+        </div>
+        <p class="notice">Each click = new wording. Same facts, different phrasing. Ctrl+V to paste.</p>
+      </div>
+    </div>
+
+    <!-- CARD 2: Awareness (47 senators) -->
+    <div class="card">
+      <div class="card-header">
+        <div class="card-icon">&#x1F4E2;</div>
+        <div class="card-title-wrap">
+          <span class="card-tag">Awareness &mdash; 47 Senators</span>
+          <div class="card-title">Urgent Plea to Reconsider Their Position</div>
+        </div>
+      </div>
+      <div class="card-body">
+        <p class="card-desc">For senators who voted <strong>YES</strong> on S.J. Res. 104 &mdash; voted to restrict military authority against Iran.</p>
+        <div class="recipients">
+          <strong>&check; Staff Emails (pre-filled as recipients)</strong>
+          mike_lynch@schumer.senate.gov, elizabeth_falcone@warner.senate.gov, Jeremy_D'Aloisio@markey.senate.gov, caitlyn_stephenson@peters.senate.gov, chad_kreikemeier@shaheen.senate.gov, jonathan_stahler@coons.senate.gov, allison_herwitt@murphy.senate.gov, mjh@kaine.senate.gov, william_henderson@paul.senate.gov, neil_campbell@reed.senate.gov, caryn_compton@sanders.senate.gov, beth_pearson@warren.senate.gov, tricia_russell@vanhollen.senate.gov
+        </div>
+        <div class="subject-preview">
+          <span>Subject (also randomized)</span>
+          <span id="subject-preview-educate"></span>
+        </div>
+        <div class="shuffle-badge">&#x1F3B2; Each click generates a unique email variant</div>
+        <button class="toggle-preview" onclick="togglePreview('preview2', this)">
+          &#x25B6; Preview current variant
+        </button>
+        <div class="email-preview" id="preview2"></div>
+        <div class="btn-row">
+          <a class="btn-send" href="#" onclick="sendEmail('educate'); return false;">
+            <span class="btn-icon">&#x2709;</span> Copy Unique Email &amp; Open Mail Client
+          </a>
+          <button class="btn-copy" onclick="copyOnly('educate')">&#x1F4CB; Copy</button>
+        </div>
+        <p class="notice">Each click = new wording. Same facts, different phrasing. Ctrl+V to paste.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Contact links -->
+  <div class="contact-section">
+    <div class="contact-title">All Senator Contact Pages</div>
+    <p class="contact-subtitle">For senators without staff emails above, use their official contact forms.</p>
+    <div class="contact-grid">
+      <div class="contact-box pro-war">
+        <h3>53 &mdash; Continued Operations</h3>
+        <ul class="contact-list">
+          <li><a href="https://www.banks.senate.gov/contact" target="_blank">Jim Banks</a> <span class="party-tag r">R-IN</span></li>
+          <li><a href="https://www.barrasso.senate.gov/contact" target="_blank">John Barrasso</a> <span class="party-tag r">R-WY</span></li>
+          <li><a href="https://www.blackburn.senate.gov/contact" target="_blank">Marsha Blackburn</a> <span class="party-tag r">R-TN</span></li>
+          <li><a href="https://www.boozman.senate.gov/contact" target="_blank">John Boozman</a> <span class="party-tag r">R-AR</span></li>
+          <li><a href="https://www.britt.senate.gov/contact" target="_blank">Katie Boyd Britt</a> <span class="party-tag r">R-AL</span></li>
+          <li><a href="https://www.budd.senate.gov/contact" target="_blank">Ted Budd</a> <span class="party-tag r">R-NC</span></li>
+          <li><a href="https://www.capito.senate.gov/contact" target="_blank">Shelley Moore Capito</a> <span class="party-tag r">R-WV</span></li>
+          <li><a href="https://www.cassidy.senate.gov/contact" target="_blank">Bill Cassidy</a> <span class="party-tag r">R-LA</span></li>
+          <li><a href="https://www.collins.senate.gov/contact" target="_blank">Susan Collins</a> <span class="party-tag r">R-ME</span></li>
+          <li><a href="https://www.cornyn.senate.gov/contact" target="_blank">John Cornyn</a> <span class="party-tag r">R-TX</span></li>
+          <li><a href="https://www.cotton.senate.gov/contact" target="_blank">Tom Cotton</a> <span class="party-tag r">R-AR</span></li>
+          <li><a href="https://www.cramer.senate.gov/contact" target="_blank">Kevin Cramer</a> <span class="party-tag r">R-ND</span></li>
+          <li><a href="https://www.crapo.senate.gov/contact" target="_blank">Mike Crapo</a> <span class="party-tag r">R-ID</span></li>
+          <li><a href="https://www.cruz.senate.gov/contact" target="_blank">Ted Cruz</a> <span class="party-tag r">R-TX</span></li>
+          <li><a href="https://www.curtis.senate.gov/contact" target="_blank">John Curtis</a> <span class="party-tag r">R-UT</span></li>
+          <li><a href="https://www.daines.senate.gov/contact" target="_blank">Steve Daines</a> <span class="party-tag r">R-MT</span></li>
+          <li><a href="https://www.ernst.senate.gov/contact" target="_blank">Joni Ernst</a> <span class="party-tag r">R-IA</span></li>
+          <li><a href="https://www.fetterman.senate.gov/contact" target="_blank"><b>John Fetterman</b></a> <span class="party-tag d">D-PA</span></li>
+          <li><a href="https://www.fischer.senate.gov/contact" target="_blank">Deb Fischer</a> <span class="party-tag r">R-NE</span></li>
+          <li><a href="https://www.lgraham.senate.gov/contact" target="_blank">Lindsey Graham</a> <span class="party-tag r">R-SC</span></li>
+          <li><a href="https://www.grassley.senate.gov/contact" target="_blank">Chuck Grassley</a> <span class="party-tag r">R-IA</span></li>
+          <li><a href="https://www.hagerty.senate.gov/contact" target="_blank">Bill Hagerty</a> <span class="party-tag r">R-TN</span></li>
+          <li><a href="https://www.hawley.senate.gov/contact" target="_blank">Josh Hawley</a> <span class="party-tag r">R-MO</span></li>
+          <li><a href="https://www.hoeven.senate.gov/contact" target="_blank">John Hoeven</a> <span class="party-tag r">R-ND</span></li>
+          <li><a href="https://www.husted.senate.gov/contact" target="_blank">Jon Husted</a> <span class="party-tag r">R-OH</span></li>
+          <li><a href="https://www.hydesmith.senate.gov/contact" target="_blank">Cindy Hyde-Smith</a> <span class="party-tag r">R-MS</span></li>
+          <li><a href="https://www.ronjohnson.senate.gov/contact" target="_blank">Ron Johnson</a> <span class="party-tag r">R-WI</span></li>
+          <li><a href="https://www.justice.senate.gov/contact" target="_blank">Jim Justice</a> <span class="party-tag r">R-WV</span></li>
+          <li><a href="https://www.kennedy.senate.gov/contact" target="_blank">John Kennedy</a> <span class="party-tag r">R-LA</span></li>
+          <li><a href="https://www.lankford.senate.gov/contact" target="_blank">James Lankford</a> <span class="party-tag r">R-OK</span></li>
+          <li><a href="https://www.lee.senate.gov/contact" target="_blank">Mike Lee</a> <span class="party-tag r">R-UT</span></li>
+          <li><a href="https://www.lummis.senate.gov/contact" target="_blank">Cynthia Lummis</a> <span class="party-tag r">R-WY</span></li>
+          <li><a href="https://www.marshall.senate.gov/contact" target="_blank">Roger Marshall</a> <span class="party-tag r">R-KS</span></li>
+          <li><a href="https://www.mcconnell.senate.gov/contact" target="_blank">Mitch McConnell</a> <span class="party-tag r">R-KY</span></li>
+          <li><a href="https://www.mccormick.senate.gov/contact" target="_blank">Dave McCormick</a> <span class="party-tag r">R-PA</span></li>
+          <li><a href="https://www.moody.senate.gov/contact" target="_blank">Ashley Moody</a> <span class="party-tag r">R-FL</span></li>
+          <li><a href="https://www.moran.senate.gov/contact" target="_blank">Jerry Moran</a> <span class="party-tag r">R-KS</span></li>
+          <li><a href="https://www.moreno.senate.gov/contact" target="_blank">Bernie Moreno</a> <span class="party-tag r">R-OH</span></li>
+          <li><a href="https://www.mullin.senate.gov/contact" target="_blank">Markwayne Mullin</a> <span class="party-tag r">R-OK</span></li>
+          <li><a href="https://www.murkowski.senate.gov/contact" target="_blank">Lisa Murkowski</a> <span class="party-tag r">R-AK</span></li>
+          <li><a href="https://www.ricketts.senate.gov/contact" target="_blank">Pete Ricketts</a> <span class="party-tag r">R-NE</span></li>
+          <li><a href="https://www.risch.senate.gov/contact" target="_blank">James Risch</a> <span class="party-tag r">R-ID</span></li>
+          <li><a href="https://www.rounds.senate.gov/contact" target="_blank">Mike Rounds</a> <span class="party-tag r">R-SD</span></li>
+          <li><a href="https://www.schmitt.senate.gov/contact" target="_blank">Eric Schmitt</a> <span class="party-tag r">R-MO</span></li>
+          <li><a href="https://www.rickscott.senate.gov/contact" target="_blank">Rick Scott</a> <span class="party-tag r">R-FL</span></li>
+          <li><a href="https://www.scott.senate.gov/contact" target="_blank">Tim Scott</a> <span class="party-tag r">R-SC</span></li>
+          <li><a href="https://www.sheehy.senate.gov/contact" target="_blank">Tim Sheehy</a> <span class="party-tag r">R-MT</span></li>
+          <li><a href="https://www.sullivan.senate.gov/contact" target="_blank">Dan Sullivan</a> <span class="party-tag r">R-AK</span></li>
+          <li><a href="https://www.thune.senate.gov/contact" target="_blank">John Thune</a> <span class="party-tag r">R-SD</span></li>
+          <li><a href="https://www.tillis.senate.gov/contact" target="_blank">Thom Tillis</a> <span class="party-tag r">R-NC</span></li>
+          <li><a href="https://www.tuberville.senate.gov/contact" target="_blank">Tommy Tuberville</a> <span class="party-tag r">R-AL</span></li>
+          <li><a href="https://www.wicker.senate.gov/contact" target="_blank">Roger Wicker</a> <span class="party-tag r">R-MS</span></li>
+          <li><a href="https://www.young.senate.gov/contact" target="_blank">Todd Young</a> <span class="party-tag r">R-IN</span></li>
+        </ul>
+      </div>
+      <div class="contact-box anti-war">
+        <h3>47 &mdash; Limit War Powers</h3>
+        <ul class="contact-list">
+          <li><a href="https://www.alsobrooks.senate.gov/contact" target="_blank">Angela Alsobrooks</a> <span class="party-tag d">D-MD</span></li>
+          <li><a href="https://www.baldwin.senate.gov/contact" target="_blank">Tammy Baldwin</a> <span class="party-tag d">D-WI</span></li>
+          <li><a href="https://www.bennet.senate.gov/contact" target="_blank">Michael Bennet</a> <span class="party-tag d">D-CO</span></li>
+          <li><a href="https://www.blumenthal.senate.gov/contact" target="_blank">Richard Blumenthal</a> <span class="party-tag d">D-CT</span></li>
+          <li><a href="https://www.bluntrochester.senate.gov/contact" target="_blank">Lisa Blunt Rochester</a> <span class="party-tag d">D-DE</span></li>
+          <li><a href="https://www.booker.senate.gov/contact" target="_blank">Cory Booker</a> <span class="party-tag d">D-NJ</span></li>
+          <li><a href="https://www.cantwell.senate.gov/contact" target="_blank">Maria Cantwell</a> <span class="party-tag d">D-WA</span></li>
+          <li><a href="https://www.coons.senate.gov/contact" target="_blank">Chris Coons</a> <span class="party-tag d">D-DE</span></li>
+          <li><a href="https://www.cortezmasto.senate.gov/contact" target="_blank">Catherine Cortez Masto</a> <span class="party-tag d">D-NV</span></li>
+          <li><a href="https://www.duckworth.senate.gov/contact" target="_blank">Tammy Duckworth</a> <span class="party-tag d">D-IL</span></li>
+          <li><a href="https://www.durbin.senate.gov/contact" target="_blank">Richard Durbin</a> <span class="party-tag d">D-IL</span></li>
+          <li><a href="https://www.gallego.senate.gov/contact" target="_blank">Ruben Gallego</a> <span class="party-tag d">D-AZ</span></li>
+          <li><a href="https://www.gillibrand.senate.gov/contact" target="_blank">Kirsten Gillibrand</a> <span class="party-tag d">D-NY</span></li>
+          <li><a href="https://www.hassan.senate.gov/contact" target="_blank">Maggie Hassan</a> <span class="party-tag d">D-NH</span></li>
+          <li><a href="https://www.heinrich.senate.gov/contact" target="_blank">Martin Heinrich</a> <span class="party-tag d">D-NM</span></li>
+          <li><a href="https://www.hickenlooper.senate.gov/contact" target="_blank">John Hickenlooper</a> <span class="party-tag d">D-CO</span></li>
+          <li><a href="https://www.hirono.senate.gov/contact" target="_blank">Mazie Hirono</a> <span class="party-tag d">D-HI</span></li>
+          <li><a href="https://www.kaine.senate.gov/contact" target="_blank">Tim Kaine</a> <span class="party-tag d">D-VA</span></li>
+          <li><a href="https://www.kelly.senate.gov/contact" target="_blank">Mark Kelly</a> <span class="party-tag d">D-AZ</span></li>
+          <li><a href="https://www.andykim.senate.gov/contact" target="_blank">Andy Kim</a> <span class="party-tag d">D-NJ</span></li>
+          <li><a href="https://www.king.senate.gov/contact" target="_blank">Angus King</a> <span class="party-tag i">I-ME</span></li>
+          <li><a href="https://www.klobuchar.senate.gov/contact" target="_blank">Amy Klobuchar</a> <span class="party-tag d">D-MN</span></li>
+          <li><a href="https://www.lujan.senate.gov/contact" target="_blank">Ben Ray Lujan</a> <span class="party-tag d">D-NM</span></li>
+          <li><a href="https://www.markey.senate.gov/contact" target="_blank">Edward Markey</a> <span class="party-tag d">D-MA</span></li>
+          <li><a href="https://www.merkley.senate.gov/contact" target="_blank">Jeff Merkley</a> <span class="party-tag d">D-OR</span></li>
+          <li><a href="https://www.murphy.senate.gov/contact" target="_blank">Chris Murphy</a> <span class="party-tag d">D-CT</span></li>
+          <li><a href="https://www.murray.senate.gov/contact" target="_blank">Patty Murray</a> <span class="party-tag d">D-WA</span></li>
+          <li><a href="https://www.ossoff.senate.gov/contact" target="_blank">Jon Ossoff</a> <span class="party-tag d">D-GA</span></li>
+          <li><a href="https://www.padilla.senate.gov/contact" target="_blank">Alex Padilla</a> <span class="party-tag d">D-CA</span></li>
+          <li><a href="https://www.paul.senate.gov/contact" target="_blank"><b>Rand Paul</b></a> <span class="party-tag r">R-KY</span></li>
+          <li><a href="https://www.peters.senate.gov/contact" target="_blank">Gary Peters</a> <span class="party-tag d">D-MI</span></li>
+          <li><a href="https://www.reed.senate.gov/contact" target="_blank">Jack Reed</a> <span class="party-tag d">D-RI</span></li>
+          <li><a href="https://www.rosen.senate.gov/contact" target="_blank">Jacky Rosen</a> <span class="party-tag d">D-NV</span></li>
+          <li><a href="https://www.sanders.senate.gov/contact" target="_blank">Bernie Sanders</a> <span class="party-tag i">I-VT</span></li>
+          <li><a href="https://www.schatz.senate.gov/contact" target="_blank">Brian Schatz</a> <span class="party-tag d">D-HI</span></li>
+          <li><a href="https://www.schiff.senate.gov/contact" target="_blank">Adam Schiff</a> <span class="party-tag d">D-CA</span></li>
+          <li><a href="https://www.schumer.senate.gov/contact" target="_blank">Chuck Schumer</a> <span class="party-tag d">D-NY</span></li>
+          <li><a href="https://www.shaheen.senate.gov/contact" target="_blank">Jeanne Shaheen</a> <span class="party-tag d">D-NH</span></li>
+          <li><a href="https://www.slotkin.senate.gov/contact" target="_blank">Elissa Slotkin</a> <span class="party-tag d">D-MI</span></li>
+          <li><a href="https://www.smith.senate.gov/contact" target="_blank">Tina Smith</a> <span class="party-tag d">D-MN</span></li>
+          <li><a href="https://www.vanhollen.senate.gov/contact" target="_blank">Chris Van Hollen</a> <span class="party-tag d">D-MD</span></li>
+          <li><a href="https://www.warner.senate.gov/contact" target="_blank">Mark Warner</a> <span class="party-tag d">D-VA</span></li>
+          <li><a href="https://www.warnock.senate.gov/contact" target="_blank">Raphael Warnock</a> <span class="party-tag d">D-GA</span></li>
+          <li><a href="https://www.warren.senate.gov/contact" target="_blank">Elizabeth Warren</a> <span class="party-tag d">D-MA</span></li>
+          <li><a href="https://www.welch.senate.gov/contact" target="_blank">Peter Welch</a> <span class="party-tag d">D-VT</span></li>
+          <li><a href="https://www.whitehouse.senate.gov/contact" target="_blank">Sheldon Whitehouse</a> <span class="party-tag d">D-RI</span></li>
+          <li><a href="https://www.wyden.senate.gov/contact" target="_blank">Ron Wyden</a> <span class="party-tag d">D-OR</span></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <div class="footer">
+    S.J. Res. 104 &middot; U.S. Senate &middot; March 4, 2026<br>
+    No data is sent to any server. Everything runs locally in your browser.
+  </div>
+
+</div>
+
+<script>
+// ===== RANDOMIZATION ENGINE =====
+// Pick one random item from an array
+function pick(arr) { return arr[Math.floor(Math.random() * arr.length)]; }
+// Shuffle array in place
+function shuffle(arr) {
+  const a = [...arr];
+  for (let i = a.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [a[i], a[j]] = [a[j], a[i]];
+  }
+  return a;
+}
+// Maybe include a sentence (70% chance)
+function maybe(s, pct = 0.7) { return Math.random() < pct ? s : ''; }
+// Pick a number format
+function num(n) {
+  const fmts = [
+    n.toLocaleString(),
+    `over ${n.toLocaleString()}`,
+    `more than ${n.toLocaleString()}`,
+    `${n.toLocaleString()}+`,
+    `in excess of ${n.toLocaleString()}`
+  ];
+  return pick(fmts);
+}
+
+// ===== SUBJECT LINE VARIANTS =====
+const subjects = {
+  thankyou: [
+    "With Gratitude from an Iranian-American \u2014 You Stood on the Right Side of History",
+    "Thank You for Standing with the Iranian People \u2014 From a Grateful Constituent",
+    "An Iranian-American\u2019s Heartfelt Thanks for Your March 4 Vote",
+    "You Chose Courage Over Caution \u2014 An Iranian-American\u2019s Gratitude",
+    "Your Vote Mattered \u2014 A Message of Thanks from an Iranian-American",
+    "Standing with Iran\u2019s People: Thank You, Senator",
+    "From an Iranian-American: Your Vote on S.J. Res. 104 Gave Us Hope",
+    "Gratitude for Your Moral Clarity on Iran \u2014 From a Constituent"
+  ],
+  educate: [
+    "An Iranian-American\u2019s Plea \u2014 The Islamic Republic Is Not a Government Worth Protecting",
+    "Respectfully, Senator: Please Reconsider Your Position on Iran",
+    "The Iranian People Need Your Support \u2014 A Constituent\u2019s Appeal",
+    "From an Iranian-American: Why Your March 4 Vote Troubles Me",
+    "Senator, the Islamic Republic Does Not Deserve America\u2019s Restraint",
+    "A Personal Appeal from an Iranian-American on the War Powers Vote",
+    "Please Stand with Iran\u2019s People \u2014 An Iranian-American\u2019s Urgent Message",
+    "With Respect: The Regime You Shielded Executes Its Own Children"
+  ]
+};
+
+// ===== EMAIL GENERATORS =====
+function generateThankyou() {
+  const greeting = pick([
+    "Dear Senator [Name],",
+    "Honorable Senator [Name],",
+    "Dear Senator [Name],"
+  ]);
+
+  const intro = pick([
+    `I write to you today as an Iranian-American citizen \u2014 born of a people who have suffered under the Islamic Republic for 47 years \u2014 to express my profound and heartfelt gratitude for your vote on March 4 against S.J. Res. 104. What you did was not merely procedural. It was moral. And millions of Iranians, both here and inside Iran, noticed.`,
+    `As an Iranian-American and a proud citizen of this country, I am writing to sincerely thank you for your vote on March 4 against S.J. Res. 104. Your decision carried weight far beyond the Senate floor. Millions of Iranians \u2014 inside Iran and in the diaspora \u2014 took notice. For us, your vote was not just procedural. It was a moral statement.`,
+    `I am an Iranian-American, and I want you to know that your March 4 vote against S.J. Res. 104 meant something deeply personal to me and to millions of Iranians around the world. It was an act of moral courage that reverberated well beyond Capitol Hill.`,
+    `As a constituent and an Iranian-American, I feel compelled to write and express my profound thanks for your vote on March 4. By voting against S.J. Res. 104, you sent a powerful message \u2014 not only to your colleagues, but to 90 million Iranians who have lived under tyranny for nearly half a century.`
+  ]);
+
+  const truthPara = pick([
+    `Your vote defended a simple truth: a regime that executed ${num(1500)} of its own people in 2025 alone \u2014 a 35-year record \u2014 massacres unarmed protesters by the thousands, plots the assassination of American leaders on U.S. soil, and funds terrorist proxies across four continents is not a regime entitled to sanctuary from consequence.`,
+    `You affirmed what many are afraid to say plainly: the Islamic Republic, which executed ${num(1500)} of its own citizens in 2025, which massacred thousands of peaceful demonstrators, which has plotted assassinations against American officials on American soil, and which bankrolls terror organizations on four continents, has no right to hide behind procedural shields.`,
+    `The principle your vote upheld is clear: a government that executed ${num(1500)} of its own people last year, that slaughtered unarmed protesters demanding freedom, that conspired to assassinate American officials on our own soil, and that arms terrorist proxies worldwide does not deserve protection from accountability.`
+  ]);
+
+  // Fact blocks - shuffle order
+  const facts = shuffle([
+    `The Islamic Republic\u2019s nuclear breakout time now stands at less than one week, according to the Defense Intelligence Agency.`,
+    `It has supplied Russia with ${num(6000)} Shahed attack drones and hundreds of ballistic missiles, directly fueling the destruction of Ukrainian cities.`,
+    `Its Houthi proxies in Yemen have disrupted ${num(1000000000000)} dollars in global shipping through sustained Red Sea attacks.`,
+    `Its IRGC has orchestrated ${num(180)} attacks on American service members since October 2023.`,
+    `Its prisons continue to hold American citizens as bargaining chips \u2014 a hostage diplomacy it has practiced without interruption since 1979.`
+  ]);
+
+  const factsIntro = pick([
+    "The facts justify your courage.",
+    "Consider the evidence that vindicates your decision.",
+    "The record speaks for itself.",
+    "The facts alone validate your position."
+  ]);
+
+  const iranPara = pick([
+    `Inside Iran, the cruelty is systematic. Women are imprisoned for removing their hijab. Baha\u2019is, Kurds, and Baluchis are executed at grotesquely disproportionate rates. When millions of Iranians filled the streets demanding freedom in late 2025, the regime answered with live ammunition \u2014 thousands killed, including children.`,
+    `Within Iran\u2019s borders, the repression is relentless. Women face prison for showing their hair. Religious and ethnic minorities \u2014 Baha\u2019is, Kurds, Baluchis \u2014 are executed in numbers far exceeding their share of the population. When Iranians marched for freedom in December 2025, the regime\u2019s response was gunfire. Thousands died. Many were children.`,
+    `The brutality inside Iran defies belief. Women are jailed for the act of removing a headscarf. Ethnic and religious minorities face execution at staggering rates. In late 2025, when ordinary Iranians rose up to demand basic freedoms, the regime unleashed lethal force, killing thousands of civilians, among them schoolchildren.`
+  ]);
+
+  const meaningPara = pick([
+    `By voting no on this resolution, you told those Iranians: America has not forgotten you. You told the IRGC: there is accountability. You told the world: American leadership still means something.`,
+    `Your vote sent a clear message to the people of Iran: you are not alone. To the IRGC: your impunity has limits. And to the international community: American resolve endures.`,
+    `What your vote communicated was unmistakable. To Iranians yearning for freedom: America sees you. To the IRGC commanders: there will be consequences. To the world: the United States still leads.`
+  ]);
+
+  const closing = pick([
+    `As someone who carries Iran in my heart and America in my oath, I ask you to stay this course. The Iranian people are watching \u2014 and for the first time in nearly half a century, they dare to believe that freedom is within reach. Your resolve is their lifeline.`,
+    `I carry Iran in my blood and America in my oath of citizenship. I ask you to hold firm. For the first time in 47 years, Iranians believe freedom may actually come. Please do not let them down. Your steadfastness is the lifeline they cling to.`,
+    `As an Iranian-American who loves both countries deeply, I urge you to stay the course. The Iranian people have not felt this close to freedom in decades. Your continued courage could be the difference between another generation of tyranny and the dawn of liberation.`,
+    `I hold both Iran and America in my heart. Please continue on this path. Iranians are watching, and for the first time in a generation, there is real hope. Your resolve gives them the strength to endure.`
+  ]);
+
+  const signoff = pick([
+    "With deepest gratitude and respect,",
+    "With sincere thanks and admiration,",
+    "Respectfully and with great appreciation,",
+    "With heartfelt gratitude,"
+  ]);
+
+  // Pick 3-4 of the 5 facts randomly
+  const selectedFacts = facts.slice(0, pick([3, 4]));
+
+  return [
+    greeting, '', intro, '',
+    truthPara, '',
+    factsIntro + ' ' + selectedFacts.join(' '),
+    '',
+    iranPara, '',
+    meaningPara, '',
+    closing, '',
+    signoff, '',
+    '[Your Full Name]',
+    '[City, State]',
+    pick(['An Iranian-American Constituent', 'A Proud Iranian-American Constituent', 'Your Iranian-American Constituent'])
+  ].join('\n');
+}
+
+function generateEducate() {
+  const greeting = pick([
+    "Dear Senator [Name],",
+    "Honorable Senator [Name],",
+    "Dear Senator [Name],"
+  ]);
+
+  const intro = pick([
+    `I write to you as an Iranian-American \u2014 a citizen of the United States and a child of Iran \u2014 with the deepest respect for your office and the weight of the vote you carry. I ask only that you read this letter with the conscience I know you possess.`,
+    `As an Iranian-American constituent, I reach out to you with genuine respect for your service and the gravity of the decisions you make on behalf of our nation. I trust in your conscience, and it is to that conscience I appeal today.`,
+    `I am writing as both a proud American citizen and someone whose family fled the Islamic Republic of Iran. With all due respect for your office, I must share why your recent vote deeply concerns me and millions of Iranian-Americans like me.`,
+    `Senator, I address you with the utmost respect as an Iranian-American \u2014 someone who understands both the promise of American democracy and the horror of the regime that rules Iran. I write because your vote matters, and because I believe your conscience will hear this appeal.`
+  ]);
+
+  const votePara = pick([
+    `On March 4, you voted to constrain America\u2019s military authority against the Islamic Republic of Iran. I understand your concerns about executive overreach and unchecked war. Those are legitimate democratic principles. But I must respectfully tell you: this regime is not a government with which restraint has ever yielded peace. It is a hostage-taker \u2014 of its own people, and of yours.`,
+    `Your vote on March 4 to restrict military operations against the Islamic Republic came, I am sure, from a place of genuine principle. Concerns about executive power and congressional authority are valid in any democracy. But Senator, I must be honest with you: four decades of restraint toward this regime have produced only more suffering, more hostages, and more death.`,
+    `I recognize that your March 4 vote on S.J. Res. 104 reflected sincere concerns about the balance of war powers. Those concerns are part of what makes American democracy valuable. Yet I respectfully submit that the Islamic Republic has exploited every gesture of restraint \u2014 not as an invitation to peace, but as permission to escalate.`
+  ]);
+
+  const executionsPara = pick([
+    `Senator, in 2025 alone the Islamic Republic executed ${num(1500)} of its own citizens \u2014 a 35-year record. Among them were women, ethnic minorities, and protesters hanged for the act of dissent. When millions of Iranians rose up in December 2025 demanding freedom, security forces killed thousands of unarmed civilians, including children. The UN Fact-Finding Mission has documented violations amounting to crimes against humanity. This is the regime your vote shielded from consequence.`,
+    `Consider the facts: in 2025, the Islamic Republic put to death ${num(1500)} people \u2014 more than in any year in three and a half decades. Women, minorities, young people whose only crime was demanding basic rights. When a massive uprising erupted in December 2025, the regime answered with bullets, killing thousands, among them children. The UN has documented these atrocities as crimes against humanity. With all respect, Senator: this is the government your vote helped protect.`,
+    `The regime\u2019s record in 2025 alone should give any person of conscience pause. ${num(1500)} executions \u2014 the highest in 35 years. Victims included women, Kurds, Baluchis, and young protesters. When Iranians took to the streets en masse in late 2025, the response was mass killing: thousands of civilians shot dead, children among them. International investigators have classified this as crimes against humanity. Senator, your vote effectively offered this regime a shield.`
+  ]);
+
+  // Threat facts - shuffle
+  const threats = shuffle([
+    `The Islamic Republic has plotted to assassinate a sitting American president on American soil. On the very day of your vote, Secretary Hegseth confirmed the U.S. had eliminated the IRGC commander behind those plots.`,
+    `Since 1979, Iran has held American citizens hostage as tools of diplomatic extortion \u2014 from the 444-day embassy siege to Bob Levinson, who disappeared in 2007 and was never returned alive.`,
+    `The regime funnels ${num(1000000000)} annually to Hezbollah, Hamas, and the Houthis \u2014 proxies whose attacks have disrupted a trillion dollars in global commerce and killed American service members.`,
+    `It has provided Russia with thousands of Shahed drones that are being used to strike Ukrainian hospitals, schools, and residential neighborhoods.`,
+    `Its nuclear breakout time has shrunk to less than one week, according to U.S. intelligence assessments.`
+  ]);
+
+  const selectedThreats = threats.slice(0, pick([3, 4]));
+
+  const metaphor = pick([
+    `I want to ask you something plainly: if armed men took a school full of children hostage \u2014 would you debate whether the rescue team had the right paperwork? That is what 90 million Iranians see when America hesitates.`,
+    `Allow me a simple question: if hostage-takers were holding children at gunpoint, would we argue about whether the rescue team filed the correct forms? For 90 million Iranians, that is precisely how American hesitation looks.`,
+    `Put it in the simplest terms: when children are being held at gunpoint, the bureaucratic status of the rescue team is not the most important question. Ninety million Iranians are those children. They have been hostages for 47 years.`,
+    ``  // sometimes omit
+  ]);
+
+  const closingPara = pick([
+    `Human rights do not belong to one party. You do not need to wait for a Republican president to invite you to do what is right. History will not ask which party freed Iran. It will ask who stood with the Iranian people \u2014 and who looked away.`,
+    `The cause of Iranian freedom should not be partisan. History will not record which party liberated Iran. It will record which leaders stood with a captive people \u2014 and which ones hesitated when it mattered most.`,
+    `Freedom is not a partisan issue, Senator. When the history of this era is written, the question will be simple: who helped free 90 million people, and who stood aside? I believe you want to be on the right side of that question.`
+  ]);
+
+  const urgency = pick([
+    `I urge you, with every fiber of my being: reconsider your position. This is not about partisan politics. It is about ending a 47-year hostage crisis.`,
+    `Please, Senator, reconsider. This is not about left or right. This is about right and wrong \u2014 and about ending nearly five decades of captivity for an entire nation.`,
+    `I ask you earnestly to rethink your stance. The Iranian people have waited 47 years. They cannot afford to wait any longer while their jailers are granted safe harbor.`,
+    `With all the respect I can convey in a letter: please reconsider. Ninety million people are counting on leaders like you to choose courage over caution. This is not about party. It is about humanity.`
+  ]);
+
+  const signoff = pick([
+    "With respect and hope,",
+    "Respectfully yours,",
+    "With hope and sincerity,",
+    "With earnest respect,"
+  ]);
+
+  const parts = [
+    greeting, '', intro, '', votePara, '',
+    executionsPara, '',
+    selectedThreats.join(' '), ''
+  ];
+
+  if (metaphor) parts.push(metaphor, '');
+  parts.push(closingPara, '', urgency, '', signoff, '',
+    '[Your Full Name]', '[City, State]',
+    pick(['An Iranian-American Constituent', 'A Concerned Iranian-American Constituent', 'Your Iranian-American Constituent'])
+  );
+
+  return parts.join('\n');
+}
+
+// ===== RECIPIENTS & CONFIG =====
+const config = {
+  thankyou: {
+    to: [
+      'dan_kunsman@barrasso.senate.gov',
+      'doug_coutts@cotton.senate.gov',
+      'derek_osborn@lankford.senate.gov',
+      'audrie_floyd@risch.senate.gov',
+      'beth_spivey@wicker.senate.gov',
+      'flannery_egner@wicker.senate.gov',
+      'lisa_goeas@ernst.senate.gov'
+    ]
+  },
+  educate: {
+    to: [
+      'mike_lynch@schumer.senate.gov',
+      'elizabeth_falcone@warner.senate.gov',
+      "Jeremy_D'Aloisio@markey.senate.gov",
+      'caitlyn_stephenson@peters.senate.gov',
+      'chad_kreikemeier@shaheen.senate.gov',
+      'jonathan_stahler@coons.senate.gov',
+      'allison_herwitt@murphy.senate.gov',
+      'mjh@kaine.senate.gov',
+      'william_henderson@paul.senate.gov',
+      'neil_campbell@reed.senate.gov',
+      'caryn_compton@sanders.senate.gov',
+      'beth_pearson@warren.senate.gov',
+      'tricia_russell@vanhollen.senate.gov'
+    ]
+  }
+};
+
+// ===== GENERATE & CACHE =====
+let currentEmails = { thankyou: null, educate: null };
+let currentSubjects = { thankyou: null, educate: null };
+
+function regenerate(type) {
+  currentSubjects[type] = pick(subjects[type]);
+  currentEmails[type] = type === 'thankyou' ? generateThankyou() : generateEducate();
+  // Update preview
+  const previewId = type === 'thankyou' ? 'preview1' : 'preview2';
+  document.getElementById(previewId).textContent = currentEmails[type];
+  document.getElementById('subject-preview-' + type).textContent = currentSubjects[type];
+}
+
+// Generate on page load
+regenerate('thankyou');
+regenerate('educate');
+
+// ===== UI FUNCTIONS =====
+function togglePreview(id, btn) {
+  const el = document.getElementById(id);
+  el.classList.toggle('show');
+}
+
+function showToast(msg) {
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  setTimeout(() => t.classList.remove('show'), 3500);
+}
+
+async function copyToClipboard(text) {
+  try {
+    await navigator.clipboard.writeText(text);
+    return true;
+  } catch {
+    const ta = document.createElement('textarea');
+    ta.value = text;
+    ta.style.position = 'fixed';
+    ta.style.opacity = '0';
+    document.body.appendChild(ta);
+    ta.select();
+    const ok = document.execCommand('copy');
+    document.body.removeChild(ta);
+    return ok;
+  }
+}
+
+async function sendEmail(type) {
+  // Generate fresh unique version each click
+  regenerate(type);
+
+  const body = currentEmails[type];
+  const subj = currentSubjects[type];
+  const to = config[type].to.join(',');
+
+  const copied = await copyToClipboard(body);
+
+  if (copied) {
+    showToast('\u2705 Unique email copied! Press Ctrl+V (Cmd+V) to paste in your email.');
+  } else {
+    showToast('\u26A0\uFE0F Could not auto-copy. Use Preview to copy manually.');
+  }
+
+  setTimeout(() => {
+    window.location.href = 'mailto:' + to + '?subject=' + encodeURIComponent(subj);
+  }, 600);
+}
+
+async function copyOnly(type) {
+  regenerate(type);
+  const copied = await copyToClipboard(currentEmails[type]);
+  showToast(copied ? '\u2705 Unique email copied to clipboard!' : '\u26A0\uFE0F Could not copy. Try Preview.');
+}
+</script>
+
+</body>
+</html>
